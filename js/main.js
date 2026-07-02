@@ -12,6 +12,33 @@
   }
 
   /* ---------------------------------------------------------------------
+   * Mobile nav — hamburger toggle opens a slide-in panel with a scrim.
+   * ------------------------------------------------------------------- */
+  const navToggle = document.getElementById('navToggle');
+  const navScrim = document.getElementById('navScrim');
+  if (nav && navToggle && navScrim) {
+    const closeNav = () => {
+      nav.classList.remove('open');
+      navScrim.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+    const openNav = () => {
+      nav.classList.add('open');
+      navScrim.classList.add('open');
+      navToggle.setAttribute('aria-expanded', 'true');
+    };
+    navToggle.addEventListener('click', () => {
+      if (nav.classList.contains('open')) closeNav();
+      else openNav();
+    });
+    navScrim.addEventListener('click', closeNav);
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNav();
+    });
+  }
+
+  /* ---------------------------------------------------------------------
    * Background videos (hero + contact CTA) — force muted autoplay loop,
    * restart on 'ended' as a belt-and-suspenders fallback.
    * ------------------------------------------------------------------- */
